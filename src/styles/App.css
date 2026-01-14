@@ -1,0 +1,319 @@
+:root {
+  --primary-color: #3498db;
+  --primary-hover: #2980b9;
+  --success-color: #2ecc71;
+  --error-color: #e74c3c;
+  --text-color: #2c3e50;
+  --text-secondary: #7f8c8d;
+  --border-color: #e0e0e0;
+  --background-light: #f8f9fa;
+  --white: #ffffff;
+  --box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  --border-radius: 8px;
+  --transition: all 0.3s ease;
+}
+
+/* Dark mode variables */
+.app.dark {
+  --text-color: #e6e9ff;
+  --text-secondary: #8d99ae;
+  --border-color: #3a3f5c;
+  --background-light: #181c2a;
+  --white: #232946;
+  --box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--text-color);
+  line-height: 1.6;
+  background-color: var(--background-light);
+  transition: var(--transition);
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--background-light);
+  color: var(--text-color);
+  transition: var(--transition);
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.app-header h1 {
+  font-size: 2.2rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-color);
+}
+
+.app-header p {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+}
+
+/* Loading Animation */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Utility Classes */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--border-radius);
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  border: none;
+  font-size: 1rem;
+  gap: 0.5rem;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 1px solid var(--primary-color);
+  color: var(--primary-color);
+}
+
+.btn-outline:hover {
+  background-color: rgba(52, 152, 219, 0.1);
+}
+
+/* Progress Bar Styles */
+.progress-bar-container {
+  width: 100%;
+  background: #e3eaf2;
+  height: 6px;
+  border-radius: 4px;
+  margin: 0 auto 2rem auto;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #4361ee 0%, #2b2d42 100%);
+  transition: width 0.4s cubic-bezier(.4,0,.2,1);
+}
+
+/* Navbar Styles */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(90deg, #4361ee 0%, #2b2d42 100%);
+  color: #fff;
+  padding: 1rem 2rem;
+  border-radius: 0 0 16px 16px;
+  margin-bottom: 2rem;
+}
+
+.nav-logo {
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.nav-links button {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1rem;
+  margin-left: 1.5rem;
+  cursor: pointer;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav-links button.active, .nav-links button:hover {
+  background: #fff;
+  color: #4361ee;
+}
+
+/* Dark mode toggle button */
+.dark-toggle {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: var(--transition);
+  margin-bottom: 1rem;
+}
+
+.dark-toggle:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.app.dark .dark-toggle {
+  background: rgba(70, 97, 238, 0.2);
+  border-color: rgba(70, 97, 238, 0.3);
+}
+
+.app.dark .dark-toggle:hover {
+  background: rgba(70, 97, 238, 0.3);
+}
+
+/* Sidebar Styles */
+.sidebar {
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: 220px;
+  background: #232946;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  z-index: 100;
+  box-shadow: 2px 0 8px rgba(67,97,238,0.07);
+  transition: var(--transition);
+}
+
+.app.dark .sidebar {
+  background: #1a1d2e;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.3);
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 2rem 1.5rem 1.5rem 1.5rem;
+}
+
+.sidebar-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 0.5rem;
+  padding: 0 1.5rem;
+}
+
+.sidebar-nav button {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1rem;
+  text-align: left;
+  padding: 0.8rem 0.5rem;
+  border-radius: 6px;
+  margin-bottom: 0.2rem;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+
+.sidebar-nav button.active, .sidebar-nav button:hover {
+  background: #4361ee;
+  color: #fff;
+}
+
+.dark-toggle {
+  font-size: 1.2rem;
+  margin-top: 2rem;
+  align-self: flex-start;
+}
+
+.main-content {
+  margin-left: 220px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--background-light);
+  transition: var(--transition);
+  flex: 1;
+}
+
+.app-main {
+  flex: 1;
+  padding: 2rem;
+}
+
+.app-footer {
+  padding: 1rem 2rem;
+  text-align: center;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-color);
+  background-color: var(--white);
+  transition: var(--transition);
+}
+
+/* Remove old dark mode styles - they're now handled by CSS variables */
+
+/* Responsive Design */
+@media (max-width: 900px) {
+  .sidebar {
+    width: 60px;
+    align-items: center;
+  }
+  .sidebar-header, .sidebar-title {
+    display: none;
+  }
+  .main-content {
+    margin-left: 60px;
+  }
+}
+
+@media (max-width: 600px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    height: 56px;
+    box-shadow: 0 2px 8px rgba(67,97,238,0.07);
+  }
+  .sidebar-nav {
+    flex-direction: row;
+    gap: 0.2rem;
+    padding: 0 0.5rem;
+  }
+  .main-content {
+    margin-left: 0;
+  }
+}
+
+.documents-placeholder {
+  padding: 3rem;
+  text-align: center;
+  color: #8d99ae;
+  font-size: 1.2rem;
+}
